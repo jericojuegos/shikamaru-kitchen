@@ -121,16 +121,19 @@
     .wp-list-table tr:nth-child(even) td { background: #f6f7f7; }
     .notice-error { background: #fff; border: 1px solid var(--wpds-color-border); border-left: 4px solid #d63638; padding: 10px 14px; }
     .hidden { display: none !important; }
+    .wp-shell-hidden #wpadminbar, .wp-shell-hidden #adminmenuwrap { display: none !important; }
+    .wp-shell-hidden .wrap { margin: 0 auto; }
   </style>
 </head>
 <body>
   <!-- PROTOTYPE 4-STATE SWITCHER (Keep above #wpadminbar; never ship in PHP/React) -->
-  <div class="proto-switcher" role="tablist" aria-label="Prototype UI States">
+  <div class="proto-switcher" data-preview-only="do-not-implement" role="tablist" aria-label="Prototype UI States">
     <div>
       <strong>WP Admin Prototype:</strong> [Feature Title] (<code style="color:#93c5fd">[NN-feature-slug]</code>)
       <span style="color:#94a3b8; margin-left:6px;">Mode: [Classic .wrap | @wordpress/dataviews (--wpds-*) | @tangible/ui (.tui-interface)]</span>
     </div>
-    <div style="display:flex; gap:6px;">
+    <div style="display:flex; gap:6px; align-items:center;">
+      <button onclick="toggleWpShell()" id="btn-wp-shell" class="proto-tab proto-tab-active" title="Toggle WordPress Admin Host Chrome">WP Shell: ON</button>
       <button onclick="setState('happy')" id="tab-happy" class="proto-tab proto-tab-active">Happy</button>
       <button onclick="setState('empty')" id="tab-empty" class="proto-tab">Empty</button>
       <button onclick="setState('loading')" id="tab-loading" class="proto-tab">Skeleton</button>
@@ -139,7 +142,7 @@
   </div>
 
   <!-- LOCKED: TOP WP ADMIN BAR (DO NOT MODIFY OR RESTYLE) -->
-  <header id="wpadminbar">
+  <header id="wpadminbar" data-host-chrome="wp-core-do-not-implement">
     <div style="display:flex; align-items:center; gap:14px;">
       <strong>W</strong>
       <span>WP Local Site</span>
@@ -152,7 +155,7 @@
 
   <div class="wp-shell">
     <!-- LOCKED: LEFT WP SIDEBAR (ONLY EDIT #plugin-sidebar-slot BELOW) -->
-    <aside id="adminmenuwrap">
+    <aside id="adminmenuwrap" data-host-chrome="wp-core-do-not-implement">
       <div class="wp-menu-item">Dashboard</div>
       <div class="wp-menu-item">Posts</div>
       <div class="wp-menu-item">Media</div>
@@ -176,7 +179,7 @@
     </aside>
 
     <!-- SLOT 2: MAIN PLUGIN WORKSPACE (AI INJECTS 4 STATES INSIDE .wrap) -->
-    <main class="wrap tui-interface" id="plugin-content-slot">
+    <main class="wrap tui-interface" id="plugin-content-slot" data-build-scope="implement-only">
       <div>
         <h1 class="wp-heading-inline">[Plugin Screen Heading]</h1>
         <button class="page-title-action" onclick="setState('happy')">[Primary Action]</button>
@@ -245,6 +248,12 @@
   </div>
 
   <script>
+    function toggleWpShell() {
+      var hidden = document.body.classList.toggle('wp-shell-hidden');
+      var btn = document.getElementById('btn-wp-shell');
+      btn.className = hidden ? 'proto-tab' : 'proto-tab proto-tab-active';
+      btn.textContent = hidden ? 'WP Shell: OFF' : 'WP Shell: ON';
+    }
     function setState(active) {
       ['happy', 'empty', 'loading', 'error'].forEach(function (s) {
         document.getElementById('state-' + s).classList.toggle('hidden', s !== active);
