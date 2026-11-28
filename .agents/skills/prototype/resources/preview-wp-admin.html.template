@@ -133,6 +133,11 @@
       <span style="color:#94a3b8; margin-left:6px;">Mode: [Classic .wrap | @wordpress/dataviews (--wpds-*) | @tangible/ui (.tui-interface)]</span>
     </div>
     <div style="display:flex; gap:6px; align-items:center;">
+      <select id="preset-select" onchange="setPreset(this.value)" class="proto-tab" aria-label="Visual Style Preset">
+        <option value="wp-classic">Style: Classic WP</option>
+        <option value="minimal-teal">Style: Clean Minimal</option>
+        <option value="modern-indigo">Style: Bold Modern</option>
+      </select>
       <button onclick="toggleWpShell()" id="btn-wp-shell" class="proto-tab proto-tab-active" title="Toggle WordPress Admin Host Chrome">WP Shell: ON</button>
       <button onclick="setState('happy')" id="tab-happy" class="proto-tab proto-tab-active">Happy</button>
       <button onclick="setState('empty')" id="tab-empty" class="proto-tab">Empty</button>
@@ -248,6 +253,20 @@
   </div>
 
   <script>
+    function setPreset(name) {
+      var presets = {
+        'wp-classic': { accent: '#2271b1', hover: '#135e96', rSm: '3px', rMd: '6px' },
+        'minimal-teal': { accent: '#0f766e', hover: '#115e59', rSm: '8px', rMd: '10px' },
+        'modern-indigo': { accent: '#4f46e5', hover: '#4338ca', rSm: '10px', rMd: '12px' }
+      };
+      var p = presets[name] || presets['wp-classic'];
+      var root = document.documentElement.style;
+      root.setProperty('--wpds-color-accent', p.accent);
+      root.setProperty('--wpds-color-accent-hover', p.hover);
+      root.setProperty('--tui-color-accent', p.accent);
+      root.setProperty('--wpds-radius-sm', p.rSm);
+      root.setProperty('--wpds-radius-md', p.rMd);
+    }
     function toggleWpShell() {
       var hidden = document.body.classList.toggle('wp-shell-hidden');
       var btn = document.getElementById('btn-wp-shell');

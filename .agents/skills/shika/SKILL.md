@@ -57,3 +57,13 @@ description: >-
 👉 **Next Command:** `/<exact-command>`
 *(Reply `go` to run it now, or `clean` if Brain Health flagged `.agents/` / `docs/` drift — runs `sync-kitchen.ps1 -Clean` for `.agents/` and asks before touching `docs/`.)*
 ```
+
+---
+
+## Creator / Vibe Mode (Zero-Jargon Autopilot)
+
+- **Trigger:** Activated when the user runs `/shika simple` OR speaks in plain non-technical language (no coding or architecture jargon).
+- **Zero Technical Jargon:** Hide internal stack/architecture terms (`wp-hexagonal`, `PSR-4`, `EARS`, `Touches`), raw file paths, and command memorization. Present progress as 3 plain-English milestones: `1. Previewing your design` -> `2. Building & testing` -> `3. Ready to use`.
+- **Smart Silent Defaults:** Automatically select the optimal engine, stack, security posture, and UI conventions (e.g., Native WP Submenus for 3+ admin sections; single hub + tabs for 1-screen dashboards) without quizzing the user.
+- **Visual-First Mockup Approval:** Show an interactive `app-mockup.html` / `preview.html` with 1-click style presets before coding; accept plain-English tweaks (*"make it blue"*, *"bigger cards"*) or `"Looks good — build it!"`.
+- **Invisible Autopilot Safety Net:** Run all mechanical linters, unit/security tests, and desktop/mobile browser QA silently, then report a plain-English scorecard (`✅ Built, tested on Desktop & Mobile, and verified safe`).
