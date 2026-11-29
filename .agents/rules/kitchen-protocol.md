@@ -45,6 +45,8 @@ Not every feature deserves the same ceremony. Triage every feature in `docs/plan
 | **`⚙️ PLUMBING`** *(Automated Mise en Place)* | `00-scaffold`, DB migrations, auth middleware, standard CRUD endpoints, webhooks, background jobs. | **Fast Automated Execution:** Builds all passes back-to-back with deterministic unit tests and mechanical linter verification. | **Auto-Ship on Green Checks:** Once types, unit tests, and the Mechanical Architecture Linter pass, commit atomically and mark `[x]` in `roadmap.md`. |
 | **`✨ SIGNATURE CRAFT`** *(High-Taste Product UX)* | Core Product Value Loop, differentiating UI/UX workflows, interactive editors/builders, novel domain algorithms. | **Mandatory Interactive Prototype First:** Must generate `design-reference/preview.html` (`<agent-embed>`) during `/prototype` so the human can feel and tweak the UX before coding starts. | **4-Point Craft Audit + Human Taste Gate:** Runs the full **4-Point UX & Code Craft Audit**, captures `evidence/*.png`, and pauses at **`✨ READY FOR HUMAN SIGN-OFF`** before marking `[x]`. |
 
+> **Version-Proof Model Routing:** Never hardcode expiring model version names in specs or app code. Run `⚙️ PLUMBING` on a Fast/Execution tier (or harness-native Planner+Executor mode) and `✨ SIGNATURE CRAFT` on a Frontier/Planner tier (or harness-native `Orchestrator` / Plan-Act mode).
+
 ---
 
 ## 3. The 3-Pass Implementation Loop (`/craft`)
