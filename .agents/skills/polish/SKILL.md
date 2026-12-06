@@ -60,7 +60,7 @@ Output the **Craft & Polish Report**:
 
 ```markdown
 ## ✨ Craft & Polish Report: `<NN-feature-slug>` — [Feature Title]
-**Tier:** `[✨ SIGNATURE CRAFT | ⚙️ PLUMBING]` · **Result:** `✅ 4/4 CRAFT AUDIT PASS`
+**Tier:** `[✨ SIGNATURE CRAFT | ⚙️ PLUMBING]` · **Door:** `[🔄 TWO-WAY | 🚪 ONE-WAY]` · **Result:** `✅ 4/4 CRAFT AUDIT PASS`
 
 - **Level 1 (Build, Unit Tests & Mechanical Architecture Linter):** ✅ PASS (`0` violations)
 - **Level 2 (EARS Acceptance Criteria):** ✅ `[X/X]` Verified with evidence in `spec.md`
@@ -73,6 +73,10 @@ Output the **Craft & Polish Report**:
 ```
 
 ### Ship & Review Routing (Remote PR Default + Optional Local Review):
+
+0. **One-Way Door Hard Safety Gate (`🚪 ONE-WAY`):**
+   - Inspect `docs/specs/<NN-feature-slug>/spec.md` (`Door:`) AND `git diff --name-only` for irreversible/sensitive paths (`migrations/`, `supabase/migrations/`, auth/RBAC/RLS policies, billing/payments/credits, external webhooks/emails, or `shared/types/`).
+   - If `Door: 🚪 ONE-WAY` OR any sensitive path is touched: verify `Rollback / Mitigation Plan` is populated in `spec.md` Section 2, **block silent auto-ship/merge even for `⚙️ PLUMBING`**, print a **One-Way Door Audit Box** (exact sensitive `file:line` diff summary + Rollback Plan), and require explicit human approval or human-reviewed PR before merging.
 
 1. **DEFAULT — Remote Pull Request Flow (When `origin` Remote Exists & `--local` Not Passed):**
    - For **`⚙️ PLUMBING`** features (or once the user approves a **`✨ SIGNATURE CRAFT`** feature, or anytime the user wants to review directly inside GitHub/GitLab PR UI):
@@ -90,3 +94,13 @@ Output the **Craft & Polish Report**:
      - Keep all verified work committed on `feat/<NN-feature-slug>`.
      - Present the live local URL (`http://localhost:...`) and `docs/specs/<NN-feature-slug>/evidence/*.png` screenshots:
        > *"✨ **READY FOR REVIEW (`<NN-feature-slug>`):** Passed all 4 UX & Code Craft checks! Review the PR on GitHub/GitLab (or test live at `<local-url>`). Reply **'open pr'** to push & create a GitHub PR, **'merge locally'** to merge `feat/<NN-feature-slug>` into local `main`, or describe any UX tweak to run a 30-second `/prototype` delta pass!"*
+
+---
+
+## Step 5 — Safe Feature Undo (`/polish --revert <NN-feature-slug>`)
+
+When a shipped feature causes a post-merge regression or needs a clean rollback:
+
+1. **Git Revert (Never `git reset --hard`):** Locate the feature's atomic commit (`git log --grep="feat(<NN-feature-slug>)" -n 1 --oneline` or PR merge commit) and run `git revert <commit-hash>`.
+2. **One-Way Door Safety Pause (`🚪 ONE-WAY`):** Inspect `docs/specs/<NN-feature-slug>/spec.md`. If `Door: 🚪 ONE-WAY`, print the `Rollback / Mitigation Plan` (down-migration SQL, RLS restore, or feature-flag kill switch) and **STOP for explicit human confirmation** before executing any destructive or external rollback command.
+3. **Sync Brain & Self-Healing Loop:** Flip `docs/planning/roadmap.md` (`[x]` → `[!] (reverted)`) and log the root cause in `docs/planning/issues.md` plus a regression test per `kitchen-protocol.md` §5.1.

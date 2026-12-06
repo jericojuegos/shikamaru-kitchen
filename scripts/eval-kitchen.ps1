@@ -58,6 +58,9 @@ if (Test-Path $ProtocolPath) {
     Assert-Eval "Suite 1" "kitchen-protocol.md defines 3-Strike Rule & Automatic Self-Healing" (
         ($Proto -match "3-Strike Rule") -and ($Proto -match "Automatic Self-Healing")
     )
+    Assert-Eval "Suite 1" "kitchen-protocol.md defines One-Way vs Two-Way Door Safety Gate" (
+        ($Proto -match "ONE-WAY") -and ($Proto -match "TWO-WAY")
+    )
 }
 
 foreach ($Skill in @("shika", "intake", "design", "scaffold", "prototype", "craft", "polish")) {
@@ -96,8 +99,12 @@ foreach ($Tpl in @("spec.md.template", "preview.html.template", "preview-wp-admi
     Assert-Eval "Suite 2" "prototype resource $Tpl exists" (Test-Path $TplPath)
 }
 
+$SpecRaw = Get-Content (Join-Path $RepoRoot ".agents\skills\prototype\resources\spec.md.template") -Raw
 $SpecLines = (Get-Content (Join-Path $RepoRoot ".agents\skills\prototype\resources\spec.md.template")).Count
 Assert-Eval "Suite 2" "unified spec.md.template is ultra-lean (<= 100 lines: $SpecLines)" ($SpecLines -le 100)
+Assert-Eval "Suite 2" "unified spec.md.template includes One-Way Door & Rollback Plan" (
+    ($SpecRaw -match "ONE-WAY") -and ($SpecRaw -match "Rollback")
+)
 
 # ==============================================================================
 # SUITE 3: 4-State UI Prototype & Dynamic Mechanical Linter Contract
@@ -151,6 +158,9 @@ Assert-Eval "Suite 3" "polish enforces Gate Immutability & 3-viewport DOM overla
 )
 Assert-Eval "Suite 3" ".agents/skills/polish/SKILL.md defaults to Remote PR creation (gh pr create) with optional --local review" (
     ($PolishContent -match "gh pr create") -and ($PolishContent -match "--local")
+)
+Assert-Eval "Suite 3" ".agents/skills/polish/SKILL.md enforces One-Way Door Safety Gate & --revert mode" (
+    ($PolishContent -match "One-Way Door") -and ($PolishContent -match "--revert")
 )
 Assert-Eval "Suite 3" ".agents/scripts/remote-notify.mjs 2-way mobile reply bridge exists" (
     Test-Path (Join-Path $RepoRoot ".agents\scripts\remote-notify.mjs")

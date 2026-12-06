@@ -55,8 +55,8 @@ For any feature with UI, interactive controls, or user-facing output:
 ## Step 4 — Lock the Single Unified Feature Spec (`docs/specs/<NN-feature-slug>/spec.md`)
 
 Using [`./resources/spec.md.template`](./resources/spec.md.template), create **one** cohesive `docs/specs/<NN-feature-slug>/spec.md` (`~70–100` lines) containing all 4 sections:
-1. **Section 1 — User Concept & EARS Acceptance Criteria:** Feature Tier (`✨ SIGNATURE CRAFT` or `⚙️ PLUMBING`), Assumptions (`A1`), numbered EARS criteria (`Req 1.1..N`), and unit-test invariants (`Property 1`, `Property 2`).
-2. **Section 2 — Technical Design & File Placement:** Mermaid `flowchart TD` data flow and exact `[NEW]` / `[MODIFY]` file table within the feature's `Touches` isolation zone.
+1. **Section 1 — User Concept & EARS Acceptance Criteria:** Feature Tier (`✨ SIGNATURE CRAFT` or `⚙️ PLUMBING`), Reversibility Door (`🔄 TWO-WAY` or `🚪 ONE-WAY` when touching DB migrations, auth/RLS, billing, external webhooks/emails, or `shared/types/`), Assumptions (`A1`), numbered EARS criteria (`Req 1.1..N`), and unit-test invariants (`Property 1`, `Property 2`).
+2. **Section 2 — Technical Design & File Placement:** Mermaid `flowchart TD` data flow, exact `[NEW]` / `[MODIFY]` file table within the feature's `Touches` isolation zone, and (mandatory whenever `Door: 🚪 ONE-WAY`) a **`Rollback / Mitigation Plan`** (down-migration SQL / Expand-Contract note, prior RLS snapshot, or feature-flag kill switch).
 3. **Section 3 — The 3-Pass Implementation Plan (`/craft`):** Pass 1 (Domain & Unit Tests) → Pass 2 (Core Interactive UX) → Pass 3 (Micro-Interactions & Edge-Case Ergonomics).
 4. **Section 4 — Verification Evidence & 4-Point Craft Audit (`/polish`):** Evidence proof table (`test:line` + `./evidence/*.png`) and the 4-Point Craft checklist.
 
@@ -72,6 +72,7 @@ End `/prototype` with this concise card and the embedded interactive prototype:
 | Dimension | Specification |
 | :--- | :--- |
 | **Feature Tier** | `[✨ SIGNATURE CRAFT (Full 3-Pass Craft + Human Sign-Off) OR ⚙️ PLUMBING (Fast Auto-Ship)]` |
+| **Reversibility (Door)** | `[🔄 TWO-WAY (Git-revertible) OR 🚪 ONE-WAY (Mandatory Human Safety Gate + Rollback Plan)]` |
 | **Touches (Isolation Zone)** | `[e.g., src/features/editor/, e2e/editor.spec.ts]` |
 | **4 States Included** | `✨ Happy · 🌱 Empathetic Empty · ⏳ Zero-CLS Skeleton · 🛟 Human Error Recovery` |
 | **3-Pass Plan** | `Pass 1 (Domain + Tests) → Pass 2 (Interactive UI) → Pass 3 (Micro-Interactions & Ergonomics)` |

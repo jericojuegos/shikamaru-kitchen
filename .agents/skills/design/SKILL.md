@@ -36,7 +36,7 @@ Present a proposed feature roadmap divided strictly into two tiers and ask the u
    - *Rule:* Every Signature Craft feature gets an interactive 4-state `<agent-embed>` prototype (`preview.html`) via `/prototype`, a 3-Pass implementation via `/craft`, and a 4-Point UX & Code Craft Audit via `/polish`.
 2. **`⚙️ PLUMBING` (Infrastructure & Setup — Automated Rapidly):**
    - `00-scaffold`, auth/session setup, standard settings, DB schemas, webhooks.
-   - *Rule:* Executed rapidly with deterministic unit tests and mechanical architecture checks.
+   - *Rule:* Executed rapidly with deterministic unit tests and mechanical architecture checks. Also assign a **Reversibility Door** (`🔄 TWO-WAY` vs. `🚪 ONE-WAY` for DB migrations, auth/RLS, billing, external webhooks/emails, or `shared/types/` contracts) so irreversible plumbing triggers a mandatory Human Safety Gate before shipping/merging.
 
 Wait for the user's reply, then print a `🔒 Locked: Round 2 (Feature Tiers)` summary.
 
@@ -65,7 +65,7 @@ Once Rounds 1–3 are locked, generate:
 5. **`docs/foundation/design-system.md`:** Exact CSS/Tailwind color tokens, typography scale, micro-interaction rules, copy voice, and the **Anti-Slop Craft Manifesto**.
 6. **`docs/foundation/decisions.md`:** Initial ADRs.
 7. **`docs/planning/roadmap.md`:**
-   - The master **Feature Specs Registry & Dependency Matrix** with columns: `Feature ID`, `Title`, `Tier (✨ SIGNATURE CRAFT | ⚙️ PLUMBING)`, `Wave`, `Depends On`, `Touches (Isolation Zone)`, and `Status ([ ])`.
+   - The master **Feature Specs Registry & Dependency Matrix** with columns: `Feature ID`, `Title`, `Tier (✨ SIGNATURE CRAFT | ⚙️ PLUMBING)`, `Door (🔄 TWO-WAY | 🚪 ONE-WAY)`, `Wave`, `Depends On`, `Touches (Isolation Zone)`, and `Status ([ ])`.
 8. **Starter Spec Folders (`docs/specs/00-scaffold/` and `docs/specs/01-<first-feature>/`):**
    - Populate `docs/specs/00-scaffold/spec.md` for `/scaffold`.
    - Populate starter `docs/specs/01-<first-feature>/spec.md` ready for `/prototype`.

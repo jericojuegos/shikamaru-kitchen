@@ -1,6 +1,6 @@
 # 📐 Feature Spec: [Feature Title] (`[NN-feature-slug]`)
 
-> **Tier:** `[✨ SIGNATURE CRAFT | ⚙️ PLUMBING]` · **Touches (Isolation Zone):** `[list target directories]`  
+> **Tier:** `[✨ SIGNATURE CRAFT | ⚙️ PLUMBING]` · **Door:** `[🔄 TWO-WAY | 🚪 ONE-WAY]` · **Touches (Isolation Zone):** `[list target directories]`  
 > **Depends On:** `[00-scaffold / None]` · **Branch:** `feat/[NN-feature-slug]` · **Status:** `[ ]` Planned  
 > **Interactive Prototype:** [`design-reference/preview.html`](./design-reference/preview.html)
 
@@ -34,6 +34,8 @@ flowchart TD
 | `[NEW]` | `[e.g., src/features/<domain>/schemas.ts]` | `[BE]` | `Req 1.1, 1.3` |
 | `[NEW]` | `[e.g., src/features/<domain>/__tests__/<feature>.test.ts]` | `[BE]` | `Property 1, 2` |
 | `[NEW]` | `[e.g., src/features/<domain>/components/<FeatureView>.tsx]` | `[FE]` | `Req 1.1, 2.1` |
+
+- **Rollback / Mitigation Plan (`🚪 ONE-WAY` Only):** `[Down-migration SQL / Expand-Contract note, prior RLS/auth policy snapshot, or feature-flag kill switch; write N/A if 🔄 TWO-WAY]`
 
 ---
 
